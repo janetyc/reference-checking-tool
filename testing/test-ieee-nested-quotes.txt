@@ -1,0 +1,117 @@
+Test File: IEEE Reference with Nested Quotes
+============================================
+
+This file tests IEEE format references with nested quotes in the title.
+
+Test Case 1: User's Reported Issue - Straight Quotes with Nested Quotes
+------------------------------------------------------------------------
+[19] G. Halegoua and E. Polson, "Exploring 'digital placemaking,'" Convergence, vol. 27, no. 3, pp. 573–578, Jun. 2021, doi: 10.1177/13548565211014828.
+
+EXPECTED EXTRACTION (After Fix):
+- Citation Style: IEEE ✓
+- Authors: "G. Halegoua & E. Polson" ✓ (normalized "and" → "&")
+- Year: "2021" ✓
+- Title: "Exploring 'digital placemaking,'" ✓ (straight quotes now supported)
+- Venue: "Convergence" ✓
+- DOI: "https://doi.org/10.1177/13548565211014828" ✓
+
+ISSUES THAT WERE FIXED:
+1. ✓ Straight double quotes " " now recognized (was: only curly quotes)
+2. ✓ Nested single quotes inside title handled correctly
+3. ✓ Lowercase "doi:" supported (case-insensitive pattern)
+4. ✓ "and" connector normalized to "&"
+5. ✓ Trailing comma removed from authors
+
+Test Case 2: Straight Quotes Without Nested Quotes
+---------------------------------------------------
+[20] G. Halegoua and E. Polson, "Exploring digital placemaking," Convergence, vol. 27, no. 3, pp. 573–578, Jun. 2021, doi: 10.1177/13548565211014828.
+
+EXPECTED EXTRACTION:
+- Authors: "G. Halegoua & E. Polson" ✓
+- Year: "2021" ✓
+- Title: "Exploring digital placemaking" ✓
+- Venue: "Convergence" ✓
+
+Test Case 3: Curly Quotes with Nested Quotes (Backward Compatibility)
+----------------------------------------------------------------------
+[21] G. Halegoua and E. Polson, "Exploring 'digital placemaking,'" Convergence, vol. 27, no. 3, pp. 573–578, Jun. 2021, doi: 10.1177/13548565211014828.
+
+EXPECTED EXTRACTION:
+- Authors: "G. Halegoua & E. Polson" ✓
+- Title: "Exploring 'digital placemaking,'" ✓
+- Note: Curly quotes still work (backward compatible)
+
+Test Case 4: Capital DOI Prefix
+--------------------------------
+[22] G. Halegoua and E. Polson, "Exploring 'digital placemaking,'" Convergence, vol. 27, no. 3, pp. 573–578, Jun. 2021, DOI: 10.1177/13548565211014828.
+
+EXPECTED EXTRACTION:
+- DOI: "https://doi.org/10.1177/13548565211014828" ✓
+- Note: Case-insensitive DOI pattern works with both "doi:" and "DOI:"
+
+Test Case 5: Nested Double Quotes
+----------------------------------
+[23] G. Halegoua and E. Polson, "Exploring "digital placemaking"," Convergence, vol. 27, no. 3, pp. 573–578, Jun. 2021, doi: 10.1177/13548565211014828.
+
+EXPECTED EXTRACTION:
+- Title: "Exploring "digital placemaking"" ✓
+- Note: Nested double quotes handled
+
+Test Case 6: Ampersand Instead of "and"
+----------------------------------------
+[24] G. Halegoua & E. Polson, "Exploring 'digital placemaking,'" Convergence, vol. 27, no. 3, pp. 573–578, Jun. 2021, doi: 10.1177/13548565211014828.
+
+EXPECTED EXTRACTION:
+- Authors: "G. Halegoua & E. Polson" ✓
+- Note: Ampersand preserved and normalized
+
+Test Case 7: Single Quotes for Title
+-------------------------------------
+[25] Smith, J., 'Single quoted title with "nested" content,' Journal, vol. 10, 2020.
+
+EXPECTED EXTRACTION:
+- Title: "Single quoted title with "nested" content" ✓
+- Note: Single quotes now supported
+
+Pattern Analysis:
+-----------------
+
+IEEE Pattern: [number] Authors, "Title," Venue, vol. X, no. Y, pp. Z, Month Year, doi: identifier.
+
+Key Components:
+1. [19] - IEEE number format ✓ (detection pattern: /^\[\d+\]/)
+2. G. Halegoua and E. Polson - Authors with "and" (not "&")
+3. "Exploring 'digital placemaking,'" - Title in quotes with nested single quotes
+4. Convergence - Venue/Journal name
+5. vol. 27, no. 3, pp. 573–578 - Volume, number, pages
+6. Jun. 2021 - Month Year
+7. doi: 10.1177/13548565211014828 - DOI with lowercase "doi:"
+
+Detection Logic Check:
+----------------------
+- Starts with [19] → Should detect as IEEE ✓
+- Pattern: /^\[\d+\]/ → MATCH
+
+Title Extraction Pattern (Line 324):
+-------------------------------------
+Pattern: /[""]([^""]+)[""]/
+- Looks for curly quotes " " or straight quotes " "
+- Captures content between quotes: [^""]+ (NOT curly quotes)
+- Should match: "Exploring 'digital placemaking,'"
+- Capture group: Exploring 'digital placemaking,'
+
+DOI Extraction Pattern (Line 489):
+-----------------------------------
+Pattern: /DOI:\s*(https?:\/\/[^\s,;]+|10\.\d{4,}\/[^\s,;.]+)/i
+- Case-insensitive (i flag) → "doi:" should match ✓
+- Text: "doi: 10.1177/13548565211014828."
+- Should match: 10.1177/13548565211014828
+- Construct: https://doi.org/10.1177/13548565211014828
+
+Author Extraction Pattern (Line 234):
+--------------------------------------
+Pattern: /^(.+?)(?:\s*\(\d{4}[a-z]?\)|\.?\s*[""])/
+- After removing [19], text: "G. Halegoua and E. Polson, "Exploring..."
+- Should stop at first quote mark "
+- Capture: "G. Halegoua and E. Polson, "
+- After cleanup: "G. Halegoua and E. Polson"

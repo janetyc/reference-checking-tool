@@ -1,0 +1,19 @@
+Roli, A., Jaeger, J., & Kauffman, S. A. (2022). How organisms come to know the world: Fundamental
+limits on artificial general intelligence. Frontiers in Ecology and Evolution, 9, 806283.
+Bommasani, R., Hudson, D. A., Adeli, E., Altman, R., Arora, S., von Arx, S., ... & Liang, P. (2021). On
+the opportunities and risks of foundation models. arXiv preprint arXiv:2108.07258.
+https://arxiv.org/abs/2108.07258
+Zhu, Q., & Luo, J. (2023). Generative transformers for design concept generation. Journal of
+Computing and Information Science in Engineering, 23(4), 041003.
+Dwivedi, Y. K., Hughes, D. L., Ismagilova, E., Aarts, G., Coombs, C., Crick, T., ... & Williams, M. D.
+(2023). Responsible AI and the future of design: Opportunities and challenges of generative AI.
+Journal of Business Research, 162, 113847. https://doi.org/10.1016/j.jbusres.2023.113847
+Makridakis, S. (2023). Generative AI in design: Revolution or exaggeration? Technological
+Forecasting and Social Change, 191, 122512. https://doi.org/10.1016/j.techfore.2023.122512
+Luccioni, A., Viviano, J., & Bengio, Y. (2023). On the geographical diversity of generative language
+models. arXiv preprint arXiv:2303.00752. https://arxiv.org/abs/2303.00752
+Liu, X., Xu, K., Sun, M., He, L., & Zhang, Y. (2023). Domain-aware retrieval-augmented generation for
+aligned design reasoning. In Proceedings of the ACM Conference on Human Factors in
+Computing Systems (CHI 2023). https://doi.org/10.1145/3544548.3581203
+Linke, R. (2017, September 14). Design thinking, explained. MIT Sloan Management Review.
+Retrieved from MIT Sloan (reprint)

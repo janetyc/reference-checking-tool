@@ -1,0 +1,142 @@
+Test File: Year Suffix Extraction Issues
+=========================================
+
+This file contains references with year suffixes (2009a, 2009b, etc.) that were not being extracted correctly.
+
+Test Case 1: User's Problematic Reference - APA with Year Suffix "b"
+---------------------------------------------------------------------
+Bamberger, Y., & Tal, T. (2009b). The learning environment of natural history museums: Multiple ways to capture students' views. Learning Environments Research, 12(2), 115–129. https://doi.org/10.1007/s10984-009-9057-8.
+
+ISSUE: Previously all fields showed "Unknown"
+ROOT CAUSE: Pattern expected (2009) but found (2009b)
+EXPECTED EXTRACTION:
+- Citation Style: APA
+- Authors: "Bamberger, Y., & Tal, T."
+- Year: "2009b"
+- Title: "The learning environment of natural history museums: Multiple ways to capture students' views"
+- Venue: "Learning Environments Research"
+- DOI: "https://doi.org/10.1007/s10984-009-9057-8"
+
+
+Test Case 2: APA with Year Suffix "a"
+--------------------------------------
+Smith, J. D., & Johnson, M. K. (2020a). Cognitive processes in language understanding. Journal of Cognitive Science, 15(3), 234-256.
+
+EXPECTED EXTRACTION:
+- Citation Style: APA
+- Authors: "Smith, J. D., & Johnson, M. K."
+- Year: "2020a"
+- Title: "Cognitive processes in language understanding"
+- Venue: "Journal of Cognitive Science"
+
+
+Test Case 3: APA with Year Suffix "c"
+--------------------------------------
+Brown, A. B. (2021c). Machine learning applications in healthcare. Artificial Intelligence Review, 45(1), 78-95.
+
+EXPECTED EXTRACTION:
+- Citation Style: APA
+- Authors: "Brown, A. B."
+- Year: "2021c"
+- Title: "Machine learning applications in healthcare"
+- Venue: "Artificial Intelligence Review"
+
+
+Test Case 4: Multiple Papers - Same Author, Same Year, Different Suffix
+------------------------------------------------------------------------
+Wilson, E. F., Davis, C. D., & Taylor, G. H. (2019a). Deep learning architectures: Part I. Journal of AI Research, 72, 123-145.
+
+EXPECTED EXTRACTION:
+- Citation Style: APA
+- Authors: "Wilson, E. F., Davis, C. D., & Taylor, G. H."
+- Year: "2019a"
+- Title: "Deep learning architectures: Part I"
+
+
+Test Case 5: Companion Paper with Suffix "b"
+---------------------------------------------
+Wilson, E. F., Davis, C. D., & Taylor, G. H. (2019b). Deep learning architectures: Part II. Journal of AI Research, 72, 146-168.
+
+EXPECTED EXTRACTION:
+- Citation Style: APA
+- Authors: "Wilson, E. F., Davis, C. D., & Taylor, G. H."
+- Year: "2019b"
+- Title: "Deep learning architectures: Part II"
+
+
+Test Case 6: Year Suffix Without Letter (Regular Year - Should Still Work)
+---------------------------------------------------------------------------
+Miller, R. T. (2018). Understanding neural networks. Cognitive Computing, 10(2), 45-67.
+
+EXPECTED EXTRACTION:
+- Citation Style: APA
+- Authors: "Miller, R. T."
+- Year: "2018"
+- Title: "Understanding neural networks"
+- Venue: "Cognitive Computing"
+
+
+Why Year Suffixes Are Used:
+----------------------------
+In APA style, when an author publishes multiple works in the same year, lowercase letters
+are added to distinguish them:
+- First paper: (2020a)
+- Second paper: (2020b)
+- Third paper: (2020c)
+
+This is standard practice in academic citations to avoid ambiguity.
+
+
+Technical Fix Applied:
+-----------------------
+Changed regex patterns from:
+  \d{4}     →  \d{4}[a-z]?
+
+This means:
+- \d{4}      = exactly 4 digits (year)
+- [a-z]?     = optionally match one lowercase letter
+- Combined   = matches 2009, 2009a, 2009b, 2009c, etc.
+
+Updated in:
+1. extractYear()  method
+2. extractAuthors() for APA, MLA, IEEE, arXiv
+3. extractTitle() for APA, IEEE, arXiv
+4. detectCitationStyle() for APA detection
+
+
+How to Test:
+------------
+1. Open index.html in browser
+2. Upload this file or paste the references
+3. Click "Extract References"
+4. Verify for each reference:
+   - Authors field shows complete author list
+   - Year field shows year WITH suffix (e.g., "2009b")
+   - Title field shows complete title
+   - Venue field shows journal/conference name
+   - Citation style detected as APA
+   - DOI extracted if present
+
+
+Expected Behavior After Fix:
+-----------------------------
+✓ References with year suffixes (2009a, 2009b) now extract correctly
+✓ All fields populated (not "Unknown")
+✓ Year includes the letter suffix
+✓ Authors, title, venue all extracted properly
+✓ Regular years without suffix still work (2009)
+
+
+Before Fix:
+-----------
+Pattern: \(\d{4}\)
+Input:   (2009b)
+Match:   NO MATCH ❌
+Result:  All fields = "Unknown"
+
+After Fix:
+----------
+Pattern: \(\d{4}[a-z]?\)
+Input:   (2009b)
+Match:   MATCH ✓
+Result:  All fields extracted correctly

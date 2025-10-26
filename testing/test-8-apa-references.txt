@@ -1,0 +1,34 @@
+Test File: 8 APA References
+================================
+
+This file contains the 8 APA references that were being incorrectly split into 3.
+After fixing the false-split bug, all 8 should extract correctly.
+
+Roli, A., Jaeger, J., & Kauffman, S. A. (2022). Agent-based, artificial life, and discrete event perspectives on life processes. Frontiers in Ecology and Evolution, 10. https://doi.org/10.3389/fevo.2022.830235
+Bommasani, R., Hudson, D. A., Adeli, E., Altman, R., Arora, S., von Arx, S., ... & Liang, P. (2021). On the opportunities and risks of foundation models. arXiv preprint arXiv:2108.07258.
+Zhu, Q., & Luo, J. (2023). Generative AI and Its Impact on Creativity: A Multi-stakeholder Perspective. In Proceedings of the 2023 AAAI/ACM Conference on AI, Ethics, and Society, 839-851. https://doi.org/10.1145/3600211.3604708
+Dwivedi, Y. K., Hughes, D. L., Kar, A. K., Baabdullah, A. M., Grover, P., Abbas, R., ... & Wade, M. (2022). Climate change and COP26: Are digital technologies and information management part of the problem or the solution? An editorial reflection and call to action. International Journal of Information Management, 63, 102456. https://doi.org/10.1016/j.ijinfomgt.2021.102456
+Makridakis, S. (2023). The Forthcoming AI Revolution and Its Impact on Libraries. Information, 14(3), 166. https://doi.org/10.3390/info14030166
+Luccioni, A., Viviano, J., & Bengio, Y. (2023). Stable Diffusion Emissions: How Much CO2 Does Stable Diffusion Emit? Retrieved from https://www.youtube.com/watch?v=BV5Ci6g3fxU
+Liu, X., Xu, K., Sun, M., & Yu, T. (2023). Metaverse for cultural heritages. Electronics, 12(13), 2872. https://doi.org/10.3390/electronics12132872
+Linke, R. (2017). Facing climate change: What drives climate action in Austrian businesses? Journal for Sustainable Development of Energy, Water and Environment Systems, 5(3), 426-436. https://doi.org/10.13044/j.sdewes.d5.0154
+
+Expected Result: 8 separate references
+=====================================
+
+After fix:
+- Reference 1: Roli, A., Jaeger, J., & Kauffman, S. A. (2022)
+- Reference 2: Bommasani, R., Hudson, D. A., ... (2021)
+- Reference 3: Zhu, Q., & Luo, J. (2023) - AAAI/ACM Conference
+- Reference 4: Dwivedi, Y. K., Hughes, D. L., ... (2022)
+- Reference 5: Makridakis, S. (2023)
+- Reference 6: Luccioni, A., Viviano, J., & Bengio, Y. (2023)
+- Reference 7: Liu, X., Xu, K., Sun, M., & Yu, T. (2023)
+- Reference 8: Linke, R. (2017)
+
+Test Instructions:
+1. Open reference-tool.html in browser
+2. Paste all 8 references above into the text area
+3. Click "Extract References"
+4. Verify: Should extract exactly 8 separate references
+5. Check console (F12) to see the processed text

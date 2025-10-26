@@ -1,0 +1,95 @@
+COMPREHENSIVE TEST REFERENCES
+=============================
+All test cases in one file (16 references total)
+
+This file contains comprehensive test references covering all supported formats and edge cases.
+
+
+APA Format References (5 references)
+=====================================
+
+Roli, A., Jaeger, J., & Kauffman, S. A. (2022). Agent-based, artificial life, and discrete event perspectives on life processes. Frontiers in Ecology and Evolution, 10. https://doi.org/10.3389/fevo.2022.830235
+
+Dwivedi, Y. K., Hughes, D. L., Kar, A. K., Baabdullah, A. M., Grover, P., Abbas, R., ... & Wade, M. (2022). Climate change and COP26: Are digital technologies and information management part of the problem or the solution? An editorial reflection and call to action. International Journal of Information Management, 63, 102456. https://doi.org/10.1016/j.ijinfomgt.2021.102456
+
+Ghobakhloo, M. (2020). Industry 4.0, digitization, and opportunities for sustainability. Journal of Cleaner Production, 252, 119869. DOI:https://doi.org/10.1016/j.jclepro.2019.119869
+
+Forman, J., Dogan, M. D., Forsythe, H., & Ishii, H. (2020). DefeXtiles: 3D Printing Quasi-Woven Fabric via Under-Extrusion. Proceedings of the 33rd Annual ACM Symposium on User Interface Software and Technology, 1222–1233.
+
+Linke, R. (2017). Facing climate change: What drives climate action in Austrian businesses? Journal for Sustainable Development of Energy, Water and Environment Systems, 5(3), 426-436. https://doi.org/10.13044/j.sdewes.d5.0154
+
+
+IEEE Format References (3 references)
+======================================
+
+[1] Bourgault, S., Wiley, P., Farber, A., & Jacobs, J. (2023). CoilCAM: Enabling Parametric Design for Clay 3D Printing Through an Action-Oriented Toolpath Programming System. Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems, 1–16.
+
+[2] Gleadall, A. (2021). FullControl GCode Designer: Open-source software for unconstrained design in additive manufacturing. Additive Manufacturing, 46, 102109. DOI:https://doi.org/10.1016/j.addma.2021.102109.
+
+[3] Ryan, R. M. and Deci, E. L. (2000). Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being. American Psychologist, vol. 55, no. 1, pp. 68-78.
+
+
+arXiv Format References (4 references)
+=======================================
+
+Luccioni, A., Viviano, J., & Bengio, Y. (2023). On the geographical diversity of generative language models. arXiv preprint arXiv:2303.00752.
+
+Bommasani, R., Hudson, D. A., Adeli, E., Altman, R., Arora, S., von Arx, S., ... & Liang, P. (2021). On the opportunities and risks of foundation models. arXiv preprint arXiv:2108.07258.
+
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention is all you need. arXiv preprint arXiv:1706.03762.
+
+Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J. D., Dhariwal, P., ... & Amodei, D. (2020). Language models are few-shot learners. https://arxiv.org/abs/2005.14165
+
+
+URL References (4 references)
+==============================
+
+[4] EPIC 3D Printing Fail on Tumblr: https://www.tumblr.com/epic3dprintingfail. Accessed: 2023-10-04
+
+[5] LIA - Filament Sculptures: https://www.liaworks.com/theprojects/filament-sculptures/. Accessed: 2023-10-04
+
+[6] Hackaday. (2023). Laser Triangulation Makes 3D Printer Pressure Advance Tuning Easier: https://hackaday.com/2023/laser-triangulation. Accessed: 2023-10-04
+
+[7] Example Website: https://www.example.com/page. Accessed: 2023-10-04
+
+
+Testing Instructions
+====================
+
+1. Open index.html in your browser
+2. Upload this file or paste the content into the text area
+3. Click "Extract References"
+4. Expected Result: Should extract exactly 16 separate references
+5. Verify that each reference is correctly categorized by citation style:
+   - 5 APA references
+   - 3 IEEE references
+   - 4 arXiv references
+   - 4 URL references
+6. Click "Start Validation" to validate all references
+7. Monitor validation progress (one by one display)
+8. Review validation results for each reference
+
+
+Expected Behavior
+==================
+
+All Fields Extraction:
+- Authors should be correctly extracted (including et al. and ellipsis patterns)
+- Year should be extracted (including year suffixes like 2020a, 2020b)
+- Title should be extracted (even with line breaks and hyphens)
+- Venue should be extracted
+- DOI should be extracted where present
+- arXiv ID and URL should be extracted for arXiv references
+- URL should be extracted for URL references (spaces removed)
+
+Validation:
+- APA/IEEE references WITHOUT DOI: Single validation (Semantic Scholar)
+- APA/IEEE references WITH DOI: Dual validation (Semantic Scholar + DOI check)
+- arXiv references: Dual validation (Semantic Scholar + arXiv API)
+- URL references: URL accessibility check
+
+Statistics:
+- Total: 16 references
+- Valid: Will vary based on database coverage
+- Suspicious: Will vary (CORS may cause URL checks to fail)
+- Unverified: Will vary based on API accessibility

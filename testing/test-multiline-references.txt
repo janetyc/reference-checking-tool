@@ -1,0 +1,171 @@
+Test File: Multi-line IEEE References with Line Breaks
+======================================================
+
+These references have line breaks in the middle of titles, URLs, and other fields.
+
+Test Case 1: Standard IEEE with Line Break in Title
+----------------------------------------------------
+[13] G. E. Nagelhout, L. Abidi, and H. de Vries, "Reasons for (not) participating in a community-
+based health promotion program for low-income multi-problem households in the Netherlands:
+A qualitative study," Health & Social Care in the Community, vol. 29, no. 1, pp. 241–249, 2021, doi:
+10.1111/hsc.13087.
+
+EXPECTED EXTRACTION:
+- Citation Style: IEEE
+- Authors: "G. E. Nagelhout, L. Abidi, & H. de Vries"
+- Year: "2021"
+- Title: "Reasons for (not) participating in a community-based health promotion program for low-income multi-problem households in the Netherlands: A qualitative study"
+- Venue: "Health & Social Care in the Community"
+- DOI: "https://doi.org/10.1111/hsc.13087"
+
+ISSUES:
+- Line break in middle of title (after "community-")
+- Line break before "A qualitative study"
+- Line break before "10.1111/hsc.13087"
+
+Test Case 2: Title-Only Reference (No Authors) - ResearchGate
+--------------------------------------------------------------
+[14] "(PDF) Barriers to Participation in Neighbourhood Public Space Maintenance," in
+ResearchGate, Accessed: Jun. 08, 2025. [Online]. Available: https://www.researchgate.net/
+publication/359437434_Barriers_to_Participation_in_Neighbourhood_Public_Space_
+Maintenance
+
+EXPECTED EXTRACTION:
+- Citation Style: URL or IEEE
+- Authors: "ResearchGate" or "Unknown"
+- Year: "2025"
+- Title: "(PDF) Barriers to Participation in Neighbourhood Public Space Maintenance"
+- URL: "https://www.researchgate.net/publication/359437434_Barriers_to_Participation_in_Neighbourhood_Public_Space_Maintenance"
+- Access Date: "Jun. 08, 2025"
+
+ISSUES:
+- No author names (starts with title)
+- "in ResearchGate" - venue marker
+- URL broken across 3 lines
+- Underscores in URL path
+
+Test Case 3: Title-Only Reference (No Authors) - Academia.edu
+--------------------------------------------------------------
+[15] M. Ohmer, "Citizen Participation and Its Effects in Neighborhood Organizations: The
+Influence of Perceived Organizational Characteristics and Effectiveness", Accessed: Jun. 08,
+2025. [Online]. Available: https://www.academia.edu/93424573/Citizen_Participation_and_
+Its_Effects_in_Neighborhood_Organizations_The_Influence_of_Perceived_Organizational_
+Characteristics_and_Effectiveness
+
+EXPECTED EXTRACTION:
+- Citation Style: IEEE or URL
+- Authors: "M. Ohmer"
+- Year: "2025"
+- Title: "Citizen Participation and Its Effects in Neighborhood Organizations: The Influence of Perceived Organizational Characteristics and Effectiveness"
+- URL: "https://www.academia.edu/93424573/Citizen_Participation_and_Its_Effects_in_Neighborhood_Organizations_The_Influence_of_Perceived_Organizational_Characteristics_and_Effectiveness"
+- Access Date: "Jun. 08, 2025"
+
+ISSUES:
+- Line break in middle of title
+- URL broken across 3 lines
+- Underscores in URL path
+
+Test Case 4: Book Reference with "in" Pattern
+----------------------------------------------
+[16] R. M. Ryan and E. L. Deci, Self-determination theory: Basic psychological needs in
+motivation, development, and wellness. in Self-determination theory: Basic psychological needs
+in motivation, development, and wellness. New York, NY, US: The Guilford Press, 2017, pp. xii,
+756. doi: 10.1521/978.14625/28806.
+
+EXPECTED EXTRACTION:
+- Citation Style: IEEE
+- Authors: "R. M. Ryan & E. L. Deci"
+- Year: "2017"
+- Title: "Self-determination theory: Basic psychological needs in motivation, development, and wellness"
+- Venue: "The Guilford Press" or book title
+- DOI: "https://doi.org/10.1521/978.14625/28806"
+
+ISSUES:
+- No quotes around title (book format)
+- Title repeated twice (once as article title, once as book title)
+- "in" keyword before book title
+- Line breaks in title
+- Publisher info: "New York, NY, US: The Guilford Press"
+
+Test Case 5: Conference Paper with "in" Pattern
+------------------------------------------------
+[17] N. Ballou et al., "Self-Determination Theory in HCI: Shaping a Research Agenda," in
+Extended Abstracts of the 2022 CHI Conference on Human Factors in Computing Systems, in
+CHI EA '22. New York, NY, USA: Association for Computing Machinery, Apr. 2022, pp. 1–6. doi:
+10.1145/3491101.3503702.
+
+EXPECTED EXTRACTION:
+- Citation Style: IEEE
+- Authors: "N. Ballou et al."
+- Year: "2022"
+- Title: "Self-Determination Theory in HCI: Shaping a Research Agenda"
+- Venue: "Extended Abstracts of the 2022 CHI Conference on Human Factors in Computing Systems" or "CHI EA '22"
+- DOI: "https://doi.org/10.1145/3491101.3503702"
+
+ISSUES:
+- "in" keyword before venue (conference pattern)
+- Multiple "in" keywords
+- Short conference name: "CHI EA '22"
+- Line breaks in venue name
+
+Test Case 6: Regular IEEE (Working Example)
+--------------------------------------------
+[18] B. Stokes, F. Bar, K. Baumann, B. Caldwell, and A. Schrock, "Urban furniture in digital
+placemaking: Adapting a storytelling payphone across Los Angeles," Convergence, vol. 27, no. 3,
+pp. 711–726, Jun. 2021, doi: 10.1177/1354856521999181.
+
+EXPECTED EXTRACTION:
+- Citation Style: IEEE
+- Authors: "B. Stokes, F. Bar, K. Baumann, B. Caldwell, & A. Schrock"
+- Year: "2021"
+- Title: "Urban furniture in digital placemaking: Adapting a storytelling payphone across Los Angeles"
+- Venue: "Convergence"
+- DOI: "https://doi.org/10.1177/1354856521999181"
+
+ISSUES:
+- Line break in title (after "digital")
+
+Test Case 7: Your Previously Fixed Reference (Should Still Work)
+-----------------------------------------------------------------
+[19] G. Halegoua and E. Polson, "Exploring 'digital placemaking,'" Convergence, vol. 27, no. 3,
+pp. 573–578, Jun. 2021, doi: 10.1177/13548565211014828.
+
+EXPECTED EXTRACTION: All fields should extract correctly ✓
+
+Test Case 8: Title-Only Web Reference (No Authors)
+---------------------------------------------------
+[20] "Story City - The World is Full of Adventures. Choose Yours.," Story City. Accessed: Jun.
+08, 2025. [Online]. Available: https://about.storycity.app/
+
+EXPECTED EXTRACTION:
+- Citation Style: URL or IEEE
+- Authors: "Story City" or "Unknown"
+- Year: "2025"
+- Title: "Story City - The World is Full of Adventures. Choose Yours."
+- URL: "https://about.storycity.app/"
+- Access Date: "Jun. 08, 2025"
+
+ISSUES:
+- No author names (starts with title)
+- Source name: "Story City"
+- Line break after title
+
+Pattern Analysis:
+-----------------
+
+Common Issues:
+1. Line breaks in middle of titles, URLs, DOIs
+2. References starting with quoted titles (no authors)
+3. "in" keyword before venue/book title
+4. Book references without quoted titles
+5. "et al." for multiple authors
+6. URLs with underscores broken across lines
+7. Publisher info: "City, State, Country: Publisher"
+8. Conference short names: "CHI EA '22"
+
+Fixes Needed:
+1. Better line-break handling (not just hyphens)
+2. Handle title-first references (no authors)
+3. Extract venue after "in" keyword
+4. Handle book format (no quotes around title)
+5. Better URL reconstruction across line breaks

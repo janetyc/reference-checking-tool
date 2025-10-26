@@ -1,0 +1,287 @@
+EDIT AND RE-VALIDATE FEATURE
+Complete Guide
+==============================
+
+FEATURE OVERVIEW
+================
+
+The Edit and Re-validate feature allows you to:
+- Edit every field in extracted references
+- Validate individual references without running full batch
+- Re-validate the same reference multiple times
+- Fix extraction errors and test corrections immediately
+- Improve validation accuracy through iterative refinement
+
+
+HOW IT WORKS
+============
+
+1. Field Editing System
+-----------------------
+- All parsed fields are displayed as editable input boxes
+- Changes apply immediately (no save button)
+- Edited values are used in validation
+- Edits persist until page refresh
+
+2. Individual Validation Buttons
+---------------------------------
+- Each reference has its own "✓ Validate This Reference" button
+- Button is always visible (even before extraction completes)
+- First validation: "✓ Validate This Reference"
+- After first validation: "🔄 Re-validate This Reference"
+- Validates only that single reference
+
+3. Re-validation System
+-----------------------
+- Make edits to any field
+- Click "🔄 Re-validate This Reference"
+- System reads current field values
+- Performs validation with updated data
+- Updates validation status
+- Recalculates statistics automatically
+- Can re-validate unlimited times
+
+
+DETAILED WORKFLOW
+=================
+
+Step 1: Extract References
+---------------------------
+1. Upload file or paste text
+2. Click "Extract References"
+3. References appear with all fields visible
+4. Each field shows extracted value (or "Unknown")
+
+Step 2: Review Extracted Data
+------------------------------
+1. Check Authors field - correct?
+2. Check Year field - correct?
+3. Check Title field - correct?
+4. Check Venue field - correct?
+5. Check DOI/URL fields - present and correct?
+
+Step 3: Make Corrections
+-------------------------
+- Click on any field that has errors
+- Type the correct value
+- Example corrections:
+  * Authors: "Smith, J. & Jones, M." → "Smith, John & Jones, Mary"
+  * Year: "Unknown" → "2023"
+  * Title: "digitiza tion" → "digitization"
+  * DOI: (empty) → "https://doi.org/10.1234/example"
+
+Step 4: Validate Individual Reference
+--------------------------------------
+1. Click "✓ Validate This Reference" button
+2. Button shows "⏳ Validating..." during check
+3. Validation runs with your edited values
+4. Results appear below the fields
+5. Status indicator shows: Valid ✓, Suspicious ⚠, or Unverified ✗
+
+Step 5: Review Validation Results
+----------------------------------
+For Single Validation:
+- Status badge (green, yellow, or red)
+- Validation message
+- Manual verification links
+
+For Dual Validation (DOI or arXiv):
+- Detailed Validation section appears
+- Paper Check: Result from Semantic Scholar
+- DOI/arXiv Check: Result from DOI or arXiv API
+- Title Similarity: Percentage match
+
+Step 6: Iterate if Needed
+--------------------------
+1. If result is Suspicious or Unverified:
+   - Use manual verification links
+   - Find correct information
+   - Edit fields again
+   - Click "🔄 Re-validate This Reference"
+2. Repeat until satisfied
+
+Step 7: Check Statistics
+-------------------------
+- Statistics update automatically after each validation
+- Total count stays the same
+- Valid/Suspicious/Unverified counts adjust
+- No need to re-run full validation
+
+
+USE CASES
+=========
+
+Use Case 1: Fix Extraction Errors
+----------------------------------
+Problem: Title extracted incorrectly
+Solution:
+1. Edit Title field with correct title
+2. Click "✓ Validate This Reference"
+3. Validation uses corrected title
+4. Results now accurate
+
+Use Case 2: Add Missing DOI
+----------------------------
+Problem: Reference has DOI but wasn't extracted
+Solution:
+1. Find DOI in original reference or online
+2. Paste DOI into DOI field
+3. Click "🔄 Re-validate This Reference"
+4. Now performs dual validation (paper + DOI)
+5. Higher confidence in validation result
+
+Use Case 3: Test Multiple Corrections
+--------------------------------------
+Problem: Multiple fields have errors
+Solution:
+1. Fix Authors field
+2. Validate - result: Suspicious
+3. Fix Title field
+4. Re-validate - result: Suspicious
+5. Fix Year field
+6. Re-validate - result: Valid ✓
+7. Identified which correction made it valid
+
+Use Case 4: Verify Suspicious Reference
+----------------------------------------
+Problem: Reference marked as Suspicious
+Solution:
+1. Click "Semantic Scholar" verification link
+2. Find paper in Semantic Scholar
+3. Compare title, authors, year
+4. Edit fields to match database
+5. Re-validate with correct information
+6. Result: Valid ✓
+
+
+VALIDATION STRATEGIES
+=====================
+
+Individual Validation Strategy
+-------------------------------
+Best for:
+- Fixing specific suspicious references
+- Testing corrections
+- Selective validation
+- When you don't want to wait for full batch
+
+Process:
+1. Find suspicious reference
+2. Edit fields
+3. Click "✓ Validate This Reference"
+4. Review result
+5. Iterate as needed
+
+Full Validation Strategy
+-------------------------
+Best for:
+- Initial validation of all references
+- When all references need checking
+- After uploading new file
+
+Process:
+1. Click "Start Validation"
+2. Wait for all to complete
+3. Identify suspicious ones
+4. Use individual validation to fix them
+
+
+TECHNICAL DETAILS
+=================
+
+Field Value Reading
+-------------------
+- System reads values from input fields at validation time
+- Not from the original parsed data
+- Allows dynamic updates without re-extraction
+
+Validation Flow
+---------------
+1. User clicks validate button
+2. System reads all field values by ID
+3. Updates reference.parsedData with current values
+4. Performs validation with updated data
+5. Displays results
+6. Recalculates statistics
+
+Statistics Recalculation
+-------------------------
+- Automatic after each individual validation
+- Counts all references with validation status
+- Valid count: status === 'valid'
+- Suspicious count: status === 'suspicious'
+- Unverified count: status === 'unverified'
+
+Button State Management
+-----------------------
+- Disabled during validation (prevents double-click)
+- Text changes: "Validating..." → "Re-validate This Reference"
+- Status span shows temporary messages
+- Re-enabled after validation completes
+
+
+BEST PRACTICES
+==============
+
+1. Edit Before First Validation
+   - Review all fields before clicking "Start Validation"
+   - Fix obvious errors first
+   - Saves time vs. validating then fixing
+
+2. Use Manual Verification Links
+   - Don't rely solely on automatic validation
+   - Cross-check suspicious references
+   - Find accurate information for corrections
+
+3. Document Your Edits
+   - Keep notes on which references you edited
+   - Track sources of corrections
+   - Helpful for reproducibility
+
+4. Validate Incrementally
+   - Don't validate all at once if many errors
+   - Fix a few, validate, review
+   - Iterate until all are correct
+
+5. Understand Limitations
+   - Validation depends on database coverage
+   - CORS may block some checks
+   - Manual verification may still be needed
+
+
+TROUBLESHOOTING
+===============
+
+Problem: Edits not applying
+Solution: Make sure you're editing the input field, not just clicking
+
+Problem: Re-validation shows old results
+Solution: Wait for validation to complete, check status changes
+
+Problem: Statistics not updating
+Solution: Check browser console for errors, refresh page if needed
+
+Problem: Can't click validate button
+Solution: Button may be disabled during validation, wait for completion
+
+Problem: Fields reset after re-validation
+Solution: This shouldn't happen - report if it does
+
+
+KEYBOARD SHORTCUTS
+==================
+
+Tab: Move to next field
+Shift+Tab: Move to previous field
+Enter: (in field) - Moves to next field
+(No keyboard shortcut for validation - must click button)
+
+
+ACCESSIBILITY
+=============
+
+- All fields keyboard navigable
+- Input fields have labels
+- Button states announced
+- Color-coded status with text labels (not color-only)
+- Compatible with screen readers

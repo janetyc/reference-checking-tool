@@ -1,0 +1,93 @@
+Test File: Author Extraction Issues
+====================================
+
+This file contains references that previously had author extraction problems.
+
+Test Case 1: APA Format - Multiple Authors with Initials
+---------------------------------------------------------
+Roli, A., Jaeger, J., & Kauffman, S. A. (2022). How organisms come to know the world: Fundamental limits on artificial general intelligence. Frontiers in Ecology and Evolution, 9, 806283.
+
+ISSUE: Previously extracted only "Roli, A" (stopped at first period)
+EXPECTED: "Roli, A., Jaeger, J., & Kauffman, S. A."
+CITATION STYLE: APA
+
+
+Test Case 2: arXiv Format - Authors with Ellipsis (...)
+-------------------------------------------------------
+Bommasani, R., Hudson, D. A., Adeli, E., Altman, R., Arora, S., von Arx, S., ... & Liang, P. (2021). On the opportunities and risks of foundation models. arXiv preprint arXiv:2108.07258. https://arxiv.org/abs/2108.07258
+
+ISSUE: Previously extracted "Unknown" (didn't match pattern with "...")
+EXPECTED: "Bommasani, R., Hudson, D. A., Adeli, E., Altman, R., Arora, S., von Arx, S., ... & Liang, P."
+CITATION STYLE: arXiv
+
+
+Test Case 3: APA Format - Two Authors
+--------------------------------------
+Smith, J. D., & Johnson, M. K. (2023). Understanding cognitive processes in machine learning. Cognitive Science, 47(2), 234-256.
+
+EXPECTED: "Smith, J. D., & Johnson, M. K."
+CITATION STYLE: APA
+
+
+Test Case 4: arXiv Format - Multiple Authors Without Ellipsis
+-------------------------------------------------------------
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention is all you need. arXiv preprint arXiv:1706.03762.
+
+EXPECTED: "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I."
+CITATION STYLE: arXiv
+
+
+Test Case 5: APA Format - Four Authors with Middle Initials
+------------------------------------------------------------
+Brown, A. B., Davis, C. D., Wilson, E. F., & Taylor, G. H. (2021). Deep learning architectures for natural language understanding. Journal of Artificial Intelligence Research, 72, 123-145.
+
+EXPECTED: "Brown, A. B., Davis, C. D., Wilson, E. F., & Taylor, G. H."
+CITATION STYLE: APA
+
+
+Test Case 6: arXiv Format - Long Author List with Ellipsis
+----------------------------------------------------------
+Devlin, J., Chang, M. W., Lee, K., Toutanova, K., Smith, R., Johnson, A., ... & Zhang, Y. (2018). BERT: Pre-training of deep bidirectional transformers for language understanding. arXiv preprint arXiv:1810.04805.
+
+EXPECTED: "Devlin, J., Chang, M. W., Lee, K., Toutanova, K., Smith, R., Johnson, A., ... & Zhang, Y."
+CITATION STYLE: arXiv or APA
+
+
+How to Test:
+------------
+1. Open index.html in browser
+2. Upload this file or paste the references
+3. Click "Extract References"
+4. For each reference, verify the "Authors" field shows the complete author list
+5. Check that:
+   - All authors before (Year) are captured
+   - Initials with periods are included (e.g., "A. B.")
+   - The "&" symbol is preserved
+   - Ellipsis "..." is preserved for truncated author lists
+   - No trailing periods at the end
+
+
+Expected Behavior After Fix:
+-----------------------------
+- Pattern: ^(.+?)(?:\s*\(\d{4}\))
+  This captures everything (.+?) before the year (\d{4})
+  The .+? is non-greedy, so it stops at the first (YYYY) pattern
+  It INCLUDES periods within the match (for initials like "A.")
+
+- Cleanup steps:
+  1. Remove trailing period: authors.replace(/\.\s*$/, '')
+  2. Clean up "et al.": authors.replace(/,?\s*et al\.?/i, ' et al.')
+  3. Normalize "&": authors.replace(/\s*&\s*/g, ' & ')
+  4. Clean up ellipsis spacing: authors.replace(/,\s*\.\.\.\s*,\s*/g, ', ... ')
+
+
+Common Patterns Handled:
+------------------------
+1. "Last, F." - Single author with initial
+2. "Last, F., & Last2, G." - Two authors with "&"
+3. "Last, F., Last2, G., & Last3, H." - Three or more authors
+4. "Last, F. M." - Author with middle initial
+5. "Last, F., ..., & LastN, Z." - Truncated list with ellipsis
+6. "Last, F., Last2, G., ..., & LastN, Z." - Long list with ellipsis
+
+All should now be extracted correctly!

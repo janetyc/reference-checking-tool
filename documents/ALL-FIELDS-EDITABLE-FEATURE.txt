@@ -1,0 +1,409 @@
+ALL FIELDS EDITABLE FEATURE
+Complete Documentation
+============================
+
+FEATURE DESCRIPTION
+===================
+
+The All Fields Editable feature makes every component of every extracted reference fully editable directly in the results display. This eliminates the need to re-extract references when there are parsing errors or missing information.
+
+
+KEY BENEFITS
+============
+
+✅ Fix extraction errors without re-running extraction
+✅ Add missing information (DOI, venue, etc.)
+✅ Correct typos and formatting issues
+✅ Improve validation accuracy
+✅ Test corrections immediately
+✅ Iterative refinement workflow
+✅ Save time - no need to edit source text
+✅ Better user control over data quality
+
+
+EDITABLE FIELDS BY REFERENCE TYPE
+==================================
+
+Academic References (APA, IEEE, MLA, ACM, arXiv)
+-------------------------------------------------
+
+1. Authors Field
+   - Full author list
+   - Can add/remove authors
+   - Fix name spellings
+   - Expand "et al." patterns
+   - Example: "Smith, J." → "Smith, John & Jones, Mary"
+
+2. Year Field
+   - Publication year
+   - Can add year suffix (2020a, 2020b)
+   - Fix extraction errors
+   - Example: "Unknown" → "2023"
+
+3. Title Field
+   - Full paper/article title
+   - Most important for validation
+   - Fix typos and formatting
+   - Remove extra text
+   - Example: "digitiza tion" → "digitization"
+
+4. Venue Field
+   - Journal name
+   - Conference name
+   - Publication venue
+   - Example: "CHI" → "CHI Conference on Human Factors in Computing Systems"
+
+5. DOI Field
+   - Digital Object Identifier
+   - Can add if missing
+   - Can remove if incorrect
+   - Must be full URL: https://doi.org/10.XXXX/XXXXX
+   - Example: (empty) → "https://doi.org/10.1016/j.addma.2021.102109"
+
+6. arXiv Fields (for arXiv references only)
+   - arXiv ID: Format YYMM.NNNNN (e.g., 2303.00752)
+   - arXiv URL: Full URL (e.g., https://arxiv.org/abs/2303.00752)
+
+
+URL References
+--------------
+
+1. Source Field
+   - Website or organization name
+   - Example: "Web Reference" → "Hackaday"
+
+2. Title Field
+   - Page or article title
+   - Example: "www.example.com" → "Example Article Title"
+
+3. URL Field
+   - Full web address
+   - Tool auto-fixes spaces
+   - Example: "https://www.example. com" → "https://www.example.com"
+
+4. Access Date Field
+   - Date format: YYYY-MM-DD
+   - Example: "Unknown" → "2023-10-04"
+
+
+FIELD DISPLAY FORMAT
+====================
+
+Input Box Styling:
+- Width: 70% (for long fields like Title, Authors)
+- Width: 150px (for short fields like Year, Access Date)
+- Padding: 4px 8px
+- Border: 1px solid #ddd
+- Border radius: 4px
+- Font size: 0.9em
+- Placeholder text for guidance
+
+Field Labels:
+- Bold, colored (#667eea)
+- Minimum width: 80px
+- Clear identification of each field
+
+
+IMPLEMENTATION DETAILS
+======================
+
+HTML Structure:
+```
+<div class="parsed-field">
+  <span class="field-label">Authors:</span>
+  <input type="text"
+         id="authors-{refId}"
+         value="{extracted value}"
+         placeholder="Enter authors">
+</div>
+```
+
+Field ID Pattern:
+- authors-{refId}
+- year-{refId}
+- title-{refId}
+- venue-{refId}
+- doi-{refId}
+- url-{refId}
+- accessDate-{refId}
+- arxivID-{refId}
+- arxivURL-{refId}
+
+
+EDITING WORKFLOW
+================
+
+Step 1: Locate the Field
+-------------------------
+- Scroll to the reference
+- Find the field with the error or missing data
+- Field label clearly identifies each field
+
+Step 2: Click to Edit
+---------------------
+- Click inside the input box
+- Cursor appears in the field
+- Existing text can be modified
+
+Step 3: Make Changes
+--------------------
+- Type corrections
+- Use standard text editing:
+  * Backspace/Delete to remove text
+  * Arrow keys to navigate
+  * Copy/paste supported
+  * Select all (Ctrl/Cmd+A)
+
+Step 4: Changes Apply Immediately
+----------------------------------
+- No save button required
+- Changes stored in the input field
+- Used automatically in next validation
+
+Step 5: Validate
+----------------
+- Click "✓ Validate This Reference" button
+- Validation uses current field values
+- Results reflect your edits
+
+
+DATA FLOW
+=========
+
+1. Extraction Phase:
+   - System extracts data from text
+   - Stores in reference.parsedData object
+   - Creates input fields with extracted values
+
+2. Display Phase:
+   - Input fields populated with parsed values
+   - User sees all editable fields
+   - Empty fields show placeholder text
+
+3. Editing Phase:
+   - User modifies field values
+   - Changes stored in DOM (input.value)
+   - parsedData not yet updated
+
+4. Validation Phase:
+   - System reads ALL input field values
+   - Updates reference.parsedData with current values
+   - Performs validation with updated data
+   - Displays results
+
+
+VALUE READING MECHANISM
+========================
+
+When Validation Triggered:
+```javascript
+// Read edited values from input fields
+const authorsInput = document.getElementById(`authors-${refId}`);
+const titleInput = document.getElementById(`title-${refId}`);
+// ... etc for all fields
+
+// Update parsed data with edited values
+if (authorsInput && authorsInput.value.trim()) {
+  ref.parsedData.authors = authorsInput.value.trim();
+}
+if (titleInput && titleInput.value.trim()) {
+  ref.parsedData.title = titleInput.value.trim();
+}
+// ... etc
+```
+
+This ensures validation always uses the most current field values.
+
+
+FIELD-SPECIFIC GUIDELINES
+==========================
+
+Authors Field
+-------------
+- Include all authors or use "et al."
+- Format: "Last, F., Last2, F., & Last3, F."
+- Use "&" or "and" before last author
+- Include "..." for truncated author lists
+- Validation matches against author names
+
+Year Field
+----------
+- 4-digit year: 2023
+- Can include letter suffix: 2023a, 2023b
+- Used for year matching in validation
+- Helps disambiguate multiple papers by same authors
+
+Title Field
+-----------
+- MOST IMPORTANT for validation accuracy
+- Full title without abbreviations
+- Proper capitalization not required (validation is case-insensitive)
+- Remove extra punctuation
+- Used for title similarity matching (>70% threshold)
+
+Venue Field
+-----------
+- Full journal or conference name
+- Abbreviations OK but full name better
+- Not critical for validation
+- Helps with manual verification
+
+DOI Field
+---------
+- Must be full URL: https://doi.org/10.XXXX/XXXXX
+- NOT just the identifier: 10.XXXX/XXXXX
+- Enables dual validation (paper + DOI)
+- Can add even if not in original reference
+- Significantly improves validation confidence
+
+
+VALIDATION IMPACT
+=================
+
+Effect of Edits on Validation
+------------------------------
+
+Title Edits:
+- High impact on Semantic Scholar matching
+- High impact on DOI/arXiv title comparison
+- Correcting title often changes Suspicious → Valid
+
+Authors Edits:
+- Medium impact on Semantic Scholar matching
+- Can help disambiguate papers
+- Less critical than title
+
+Year Edits:
+- Medium impact on validation
+- Helps with year mismatch detection
+- Important for papers with multiple versions
+
+DOI Edits:
+- Critical impact - enables dual validation
+- Adding DOI changes validation strategy
+- Allows title mismatch detection
+- Higher confidence in results
+
+Venue Edits:
+- Low impact on automatic validation
+- Mainly for display/documentation
+- Helps with manual verification
+
+
+COMMON EDITING SCENARIOS
+========================
+
+Scenario 1: "Unknown" Fields
+-----------------------------
+Problem: Field shows "Unknown"
+Cause: Extraction failed or info not in reference
+Solution:
+1. Look up reference online
+2. Find missing information
+3. Enter in the field
+4. Validate
+
+Scenario 2: Truncated Title
+----------------------------
+Problem: Title cut off or incomplete
+Cause: Extraction pattern missed part of title
+Solution:
+1. Find full title
+2. Edit Title field with complete title
+3. Validate to check if now matches
+
+Scenario 3: Missing DOI
+-----------------------
+Problem: DOI field empty but paper has DOI
+Cause: DOI not in original reference or extraction failed
+Solution:
+1. Find DOI online (check publisher page)
+2. Paste full DOI URL into DOI field
+3. Validate - now uses dual validation
+
+Scenario 4: Author List Errors
+-------------------------------
+Problem: Authors incorrect or "Unknown"
+Cause: Complex author format not parsed
+Solution:
+1. Copy author list from reliable source
+2. Paste into Authors field
+3. Validate to check matching
+
+Scenario 5: Wrong Year
+-----------------------
+Problem: Year shows wrong value or "Unknown"
+Cause: Multiple years in reference or extraction error
+Solution:
+1. Verify publication year
+2. Edit Year field
+3. Validate to check year matching
+
+
+BEST PRACTICES
+==============
+
+1. Review Before Editing
+   - Check if extraction is mostly correct
+   - Prioritize fixing title field (most important)
+   - Add DOI if available (enables dual validation)
+
+2. Use Reliable Sources
+   - Don't guess at corrections
+   - Check publisher websites
+   - Use Google Scholar or Semantic Scholar
+   - Verify information before entering
+
+3. Edit Incrementally
+   - Fix one field at a time
+   - Validate to see impact
+   - Helps identify which correction matters
+
+4. Test Your Edits
+   - Use individual validation
+   - Check if correction improved result
+   - Re-validate if still suspicious
+
+5. Document Changes
+   - Keep notes on what you edited
+   - Track sources of corrections
+   - Helpful for reproducibility
+
+
+LIMITATIONS
+===========
+
+1. Edits Not Persisted
+   - Edits stored in browser only
+   - Refreshing page loses all edits
+   - No export functionality currently
+   - Save original file as backup
+
+2. No Undo Feature
+   - Can't undo edits (yet)
+   - Careful with changes
+   - Can always re-extract to reset
+
+3. No Batch Edit
+   - Must edit each reference individually
+   - No find-replace across all references
+   - Edit one field at a time
+
+4. No Validation of Edits
+   - System doesn't check if edits are correct
+   - User responsible for accuracy
+   - Use verification links to confirm
+
+
+FUTURE ENHANCEMENTS
+===================
+
+Potential improvements:
+- Auto-complete suggestions from databases
+- Undo/redo functionality
+- Batch edit similar fields
+- Save edited data to file
+- Import corrections from CSV
+- Validation of field formats
+- Highlight edited fields
+- Track edit history

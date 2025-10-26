@@ -1,0 +1,158 @@
+QUICK USAGE GUIDE
+All-Fields-Editable Feature
+============================
+
+OVERVIEW
+--------
+Every field in every reference can be edited directly.
+No need to re-extract or modify the original text.
+Make corrections and re-validate instantly.
+
+
+QUICK START
+-----------
+1. Upload file or paste references
+2. Click "Extract References"
+3. Edit any field that needs correction
+4. Click "✓ Validate This Reference" on specific references
+5. Review results and iterate
+
+
+EDITABLE FIELDS
+---------------
+
+Academic References (APA, IEEE, MLA, ACM):
+- ✏️ Authors
+- ✏️ Year
+- ✏️ Title
+- ✏️ Venue
+- ✏️ DOI (can add or remove)
+
+arXiv References:
+- ✏️ Authors
+- ✏️ Year
+- ✏️ Title
+- ✏️ Venue
+- ✏️ arXiv ID
+- ✏️ arXiv URL
+
+URL References:
+- ✏️ Source
+- ✏️ Title
+- ✏️ URL
+- ✏️ Access Date
+
+
+HOW TO EDIT
+-----------
+1. Find the field you want to edit
+2. Click in the input box
+3. Type your corrections
+4. Changes apply immediately
+5. No save button needed
+
+
+VALIDATION WORKFLOW
+-------------------
+
+Option A: Individual Validation (Recommended)
+1. Edit the fields that need correction
+2. Click "✓ Validate This Reference" button
+3. Wait for validation to complete
+4. Review results
+5. Edit again if needed
+6. Click "🔄 Re-validate This Reference"
+7. Repeat until satisfied
+
+Option B: Full Validation
+1. Click "Start Validation" to validate all
+2. Wait for all validations to complete
+3. Find suspicious references
+4. Edit those references
+5. Use individual validation to re-check
+
+
+COMMON EDITS
+------------
+
+Fix Author Names:
+- Add missing authors
+- Correct spelling
+- Expand "et al." if needed
+
+Fix Title:
+- Correct typos
+- Add missing words
+- Remove extra text
+
+Add DOI:
+- Paste full DOI URL: https://doi.org/10.XXXX/XXXXX
+- Improves validation accuracy
+- Enables dual validation
+
+Fix Year:
+- Correct extraction errors
+- Add year suffix if needed (2020a, 2020b)
+
+Fix Venue:
+- Full conference/journal name
+- Helps with validation matching
+
+
+BENEFITS
+--------
+✅ No need to re-extract references
+✅ Fix errors on the fly
+✅ Test corrections immediately
+✅ Iterative improvement
+✅ Save time
+✅ Better validation accuracy
+
+
+TIPS
+----
+• Edit BEFORE first validation for best results
+• Use individual validation after editing
+• Re-validate as many times as needed
+• Check manual verification links for suspicious refs
+• All edits are used in validation
+
+
+EXAMPLE WORKFLOW
+----------------
+
+1. Extract References
+   - 10 references extracted
+   - 3 have title extraction errors
+
+2. Fix Errors
+   - Edit Title field for references #3, #5, #8
+   - Add missing DOI for reference #7
+
+3. Individual Validation
+   - Click "✓ Validate This Reference" on #3
+   - Result: Now Valid ✓
+   - Click "✓ Validate This Reference" on #5
+   - Result: Now Valid ✓
+   - Click "✓ Validate This Reference" on #8
+   - Result: Still Suspicious ⚠
+
+4. Iterate
+   - Use manual verification links for #8
+   - Find correct title on Google Scholar
+   - Edit Title field again
+   - Click "🔄 Re-validate This Reference"
+   - Result: Now Valid ✓
+
+5. Full Validation (Optional)
+   - Validate remaining references
+   - All validated references updated
+
+
+REMEMBER
+--------
+- ALL fields are editable
+- Edit as many times as needed
+- Re-validate after each edit
+- Statistics update automatically
+- No data loss - edits stay until page refresh

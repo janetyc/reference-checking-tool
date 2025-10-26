@@ -1,0 +1,111 @@
+Test File: arXiv Reference Extraction and Validation
+====================================================
+
+This file contains example arXiv references to test the arXiv detection, extraction, and validation system.
+
+Test Case 1: User's Example (with arXiv preprint and URL)
+----------------------------------------------------------
+Luccioni, A., Viviano, J., & Bengio, Y. (2023). On the geographical diversity of generative language models. arXiv preprint arXiv:2303.00752. https://arxiv.org/abs/2303.00752
+
+Expected Behavior:
+- Detect as arXiv citation style
+- Extract authors: "Luccioni, A., Viviano, J., & Bengio, Y."
+- Extract year: 2023
+- Extract title: "On the geographical diversity of generative language models"
+- Extract venue: "arXiv"
+- Extract arXiv ID: "2303.00752"
+- Extract arXiv URL: "https://arxiv.org/abs/2303.00752"
+- Dual validation:
+  1. Check paper in Semantic Scholar
+  2. Check arXiv URL using arXiv API
+  3. Compare titles to ensure match
+
+
+Test Case 2: arXiv with preprint but no URL
+--------------------------------------------
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention is all you need. arXiv preprint arXiv:1706.03762.
+
+Expected Behavior:
+- Detect as arXiv citation style
+- Extract all components correctly
+- Extract arXiv ID: "1706.03762"
+- Construct arXiv URL automatically: "https://arxiv.org/abs/1706.03762"
+- Dual validation (paper + arXiv)
+
+
+Test Case 3: arXiv with only URL (no "preprint" text)
+------------------------------------------------------
+Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J. D., Dhariwal, P., ... & Amodei, D. (2020). Language models are few-shot learners. https://arxiv.org/abs/2005.14165
+
+Expected Behavior:
+- Detect as arXiv citation style (URL contains "arxiv.org/abs/")
+- Extract arXiv ID from URL: "2005.14165"
+- Extract arXiv URL: "https://arxiv.org/abs/2005.14165"
+- Set venue to "arXiv"
+
+
+Test Case 4: Recent arXiv Paper
+--------------------------------
+Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C., Mishkin, P., ... & Lowe, R. (2022). Training language models to follow instructions with human feedback. arXiv preprint arXiv:2203.02155.
+
+Expected Behavior:
+- Detect as arXiv
+- Extract all components
+- Perform dual validation
+
+
+Test Case 5: arXiv Paper in Different Format
+---------------------------------------------
+Radford, A., Kim, J. W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S., ... & Sutskever, I. (2021). Learning transferable visual models from natural language supervision. arXiv:2103.00020.
+
+Expected Behavior:
+- Detect as arXiv (has "arXiv:XXXX.XXXXX" pattern)
+- Extract arXiv ID: "2103.00020"
+- Construct arXiv URL: "https://arxiv.org/abs/2103.00020"
+
+
+How to Test:
+------------
+1. Open index.html in browser
+2. Upload this test file or paste the references
+3. Click "Extract References"
+4. Verify that all 5 references are detected as "arXiv" citation style
+5. Check that:
+   - Authors are extracted correctly
+   - Year is extracted correctly
+   - Title is extracted correctly
+   - Venue shows "arXiv"
+   - arXiv ID is displayed
+   - arXiv URL is displayed and clickable
+6. Click "Start Validation"
+7. Wait for dual validation to complete for each reference
+8. Verify validation results show:
+   - Paper Check: Result from Semantic Scholar
+   - arXiv Check: Result from arXiv API
+   - Title similarity percentage
+   - Overall status (Valid/Suspicious/Unverified)
+
+
+Expected Validation Results:
+-----------------------------
+Test Case 1-5: Should all show as VALID if:
+- Paper is found in Semantic Scholar
+- arXiv URL is accessible via arXiv API
+- Titles match between reference and arXiv API (>70% similarity)
+
+If title mismatch occurs:
+- Should display "FAKE REFERENCE DETECTED" warning
+- Show both reference title and arXiv paper title
+- Display similarity percentage
+- Mark as SUSPICIOUS
+
+
+Common Patterns for arXiv Detection:
+------------------------------------
+1. "arXiv preprint arXiv:XXXX.XXXXX"
+2. "arXiv:XXXX.XXXXX"
+3. URL: "https://arxiv.org/abs/XXXX.XXXXX"
+4. URL: "http://arxiv.org/abs/XXXX.XXXXX"
+
+arXiv ID Format: YYMM.NNNNN or YYMM.NNNN (4-5 digits after period)
+Examples: 2303.00752, 1706.03762, 2005.14165

@@ -1,0 +1,338 @@
+REFERENCE EXTRACTION AND VALIDATION TOOL
+DETAILED USAGE GUIDE
+========================================
+
+Table of Contents
+-----------------
+1. Getting Started
+2. Uploading References
+3. Extracting References
+4. Understanding Extracted Data
+5. Validation Workflow
+6. Editing References
+7. Individual Validation
+8. Manual Verification
+9. Troubleshooting
+
+
+1. GETTING STARTED
+==================
+
+Step 1: Open the Tool
+- Open index.html in any modern web browser
+- Supported browsers: Chrome, Firefox, Safari, Edge
+- Internet connection required for validation (extraction works offline)
+
+Step 2: Prepare Your References
+- References should be in a .txt file
+- Supported formats: APA, MLA, IEEE, ACM, arXiv, URL
+- Each reference should be on its own line or paragraph
+- Line breaks within references are OK (tool auto-fixes them)
+
+
+2. UPLOADING REFERENCES
+=======================
+
+Method A: File Upload
+---------------------
+1. Click "Choose .txt File" button
+2. Select your .txt file containing references
+3. File content will appear in the text area
+4. You can edit the text before extraction
+
+Method B: Direct Paste
+---------------------
+1. Copy references from any source
+2. Paste directly into the text area
+3. No file upload needed
+4. You can edit the pasted text
+
+Editing Input Text (Optional)
+------------------------------
+- Fix typos or formatting errors before extraction
+- Remove unwanted text or headers
+- Add missing information
+- Text area is fully editable
+- Changes apply when you click "Extract References"
+
+
+3. EXTRACTING REFERENCES
+=========================
+
+Step 1: Click "Extract References"
+- Button location: Section 2 (Actions)
+- Processes the text in the input area
+- Automatically fixes common formatting issues:
+  * Line-break hyphens (e.g., "digitiza- tion" → "digitization")
+  * Broken URLs (e.g., "www. example. com" → "www.example.com")
+  * Multiple spaces and line breaks
+
+Step 2: Review Extraction Results
+- Extracted references appear in Section 3
+- Each reference shows:
+  * Reference number
+  * Detected citation style (APA, IEEE, etc.)
+  * Original reference text
+  * Parsed components (authors, year, title, venue, DOI, etc.)
+
+Re-running Extraction
+---------------------
+- You can edit the input text and click "Re-run Extraction"
+- This will re-process all references
+- Previous validation results will be cleared
+- Use this to fix extraction errors before validation
+
+
+4. UNDERSTANDING EXTRACTED DATA
+================================
+
+Citation Style Detection
+------------------------
+The tool automatically detects:
+- APA: Author, A. A. (Year). Title...
+- IEEE: [1] Author...
+- MLA: Author. "Title."...
+- ACM: Author. Year. Title.
+- arXiv: arXiv preprint arXiv:XXXX.XXXXX
+- URL: Source: https://... Accessed: YYYY-MM-DD
+
+Parsed Components
+-----------------
+
+For Academic References (APA, IEEE, MLA, ACM):
+- Authors: Author names (including "et al." and "..." patterns)
+- Year: Publication year (may include suffix like 2020a, 2020b)
+- Title: Paper/article title
+- Venue: Journal, conference, or publication venue
+- DOI: Digital Object Identifier (if present)
+
+For arXiv References:
+- Authors: Author names
+- Year: Publication year
+- Title: Paper title
+- Venue: "arXiv"
+- arXiv ID: e.g., 2303.00752
+- arXiv URL: e.g., https://arxiv.org/abs/2303.00752
+
+For URL References:
+- Source: Website or organization name
+- Title: Page or article title
+- URL: Web address
+- Access Date: When the URL was accessed
+
+
+5. VALIDATION WORKFLOW
+======================
+
+Full Validation (All References at Once)
+-----------------------------------------
+
+Step 1: Click "Start Validation"
+- Button location: Section 2 (Actions)
+- Validates all extracted references sequentially
+- Results appear one by one as validation completes
+
+Step 2: Monitor Progress
+- Each reference shows "Checking..." status during validation
+- Progress info displays: "Validating reference X of Y..."
+- Delays built in to prevent API rate limiting (1.5-2 seconds between checks)
+
+Step 3: Review Results
+- Valid: ✓ Green badge - Reference verified
+- Suspicious: ⚠ Yellow badge - Issues detected or not found
+- Unverified: ✗ Red badge - Could not validate
+
+Validation Strategies by Reference Type
+----------------------------------------
+
+URL References:
+- Single check: Verify URL accessibility
+- Note: Often flagged suspicious due to CORS blocking
+- Use "Visit URL" link for manual verification
+
+Academic References WITHOUT DOI:
+- Single check: Verify paper exists in Semantic Scholar
+- Searches by title, authors, year
+
+Academic References WITH DOI:
+- DUAL VALIDATION (two separate checks):
+  1. Paper Check: Verify in Semantic Scholar
+  2. DOI Check: Verify DOI URL and compare titles
+- Both checks must pass for "Valid" status
+- Detects fake references (title mismatch)
+
+arXiv References:
+- DUAL VALIDATION (two separate checks):
+  1. Paper Check: Verify in Semantic Scholar
+  2. arXiv Check: Verify arXiv ID using arXiv API
+- Compares reference title with arXiv paper title
+- Detects fake references (>70% similarity required)
+
+
+6. EDITING REFERENCES
+=====================
+
+All Fields Are Editable
+-----------------------
+- Every field in the parsed data can be edited directly
+- Click on any field to edit
+- No need to re-extract after editing
+- Changes apply immediately
+
+Editable Fields by Reference Type
+----------------------------------
+
+Academic References:
+- Authors: Full author list
+- Year: Publication year
+- Title: Paper title
+- Venue: Journal or conference
+- DOI: Digital Object Identifier (can add or remove)
+
+arXiv References:
+- Authors: Full author list
+- Year: Publication year
+- Title: Paper title
+- Venue: Publication venue
+- arXiv ID: e.g., 2303.00752
+- arXiv URL: Full arXiv URL
+
+URL References:
+- Source: Website name
+- Title: Page title
+- URL: Web address
+- Access Date: YYYY-MM-DD format
+
+When to Edit
+-----------
+- Extraction errors (wrong authors, title, etc.)
+- Missing information (add DOI, fix year, etc.)
+- Typos in original reference
+- Incomplete venue names
+- Before validation to improve accuracy
+- After validation to fix suspicious references
+
+
+7. INDIVIDUAL VALIDATION
+=========================
+
+Validate One Reference at a Time
+---------------------------------
+
+Step 1: Find the Reference
+- Scroll to the reference you want to validate
+- Look for the "✓ Validate This Reference" button
+
+Step 2: Edit if Needed
+- Edit any fields before validation
+- Fix extraction errors
+- Add missing DOI or other information
+
+Step 3: Click "✓ Validate This Reference"
+- Validates only this single reference
+- Button shows "⏳ Validating..." during check
+- Results appear immediately after validation
+
+Re-validation
+-------------
+- After first validation, button changes to "🔄 Re-validate This Reference"
+- Make edits and re-validate as many times as needed
+- Each re-validation uses the updated field values
+- Statistics automatically recalculate
+
+Benefits of Individual Validation
+----------------------------------
+- Fix specific suspicious references
+- Test corrections before full validation
+- Save time - only validate what needs checking
+- Iterative improvement through multiple re-validations
+- No need to wait for full batch validation
+
+
+8. MANUAL VERIFICATION
+======================
+
+When to Use Manual Verification
+--------------------------------
+- Reference flagged as suspicious
+- CORS blocking prevented automatic validation
+- Want to double-check validation results
+- Need to see full paper details
+
+Verification Links for Academic References
+-------------------------------------------
+- 🔍 Semantic Scholar: Search in Semantic Scholar database
+- 🎓 Google Scholar: Search in Google Scholar
+- 🌐 Google Search: General web search
+
+Verification Links for URL References
+--------------------------------------
+- 🔗 Visit URL: Open the URL directly
+- 🔍 Search URL on Google: Check if URL is indexed
+- 🌐 Search Title on Google: Find the page by title
+
+How to Use Verification Links
+------------------------------
+1. Click on any verification link
+2. Opens in new browser tab
+3. Manually check if reference is correct
+4. Compare details with extracted data
+5. Edit reference if needed and re-validate
+
+
+9. TROUBLESHOOTING
+==================
+
+Problem: No references extracted
+Solution: Check that references follow standard citation formats
+
+Problem: Valid reference marked as suspicious
+Solution: Use manual verification links - paper may not be in database
+
+Problem: URL references always show as suspicious
+Solution: Expected due to CORS restrictions - use "Visit URL" link
+
+Problem: "Rate Limited" error
+Solution: Wait 5-10 minutes - API has request limits
+
+Problem: Title or fields show "Unknown"
+Solution: Edit the fields and click "Re-validate This Reference"
+
+Problem: Extraction errors with PDF text
+Solution: Tool auto-fixes most issues, but manually edit input text if needed
+
+Problem: Validation never completes
+Solution: Check internet connection, refresh page and try again
+
+Problem: CORS error during validation
+Solution: Common on localhost - use manual verification links instead
+
+
+TIPS FOR BEST RESULTS
+======================
+
+1. Clean Your Input
+   - Remove headers, page numbers, and non-reference text
+   - Ensure references are clearly separated
+   - Fix obvious typos before extraction
+
+2. Use Individual Validation
+   - Validate specific references after editing
+   - Don't re-run full validation unnecessarily
+   - Fix and re-validate iteratively
+
+3. Check Suspicious References
+   - Always use manual verification links
+   - Compare extracted data with search results
+   - Edit and re-validate if needed
+
+4. Understand Limitations
+   - CORS may block some checks
+   - Not all papers are in Semantic Scholar
+   - Validation is semi-automatic, not perfect
+   - Manual verification may be needed
+
+5. Save Your Work
+   - Keep original .txt file as backup
+   - No auto-save - validation happens in browser only
+   - Copy results before closing browser

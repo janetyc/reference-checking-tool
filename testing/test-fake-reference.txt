@@ -1,0 +1,112 @@
+Test File: Fake Reference Detection
+====================================
+
+This file contains examples to test the fake reference detection system.
+
+Test Case 1: Potentially Fake Reference (Example from User)
+-----------------------------------------------------------
+[1] Dwivedi, Y. K., Hughes, D. L., Ismagilova, E., Aarts, G., Coombs, C., Crick, T., ... & Williams, M. D. (2023). Responsible AI and the future of design: Opportunities and challenges of generative AI. Journal of Business Research, 162, 113847. https://doi.org/10.1016/j.jbusres.2023.113847
+
+Expected Behavior:
+- Extract title: "Responsible AI and the future of design: Opportunities and challenges of generative AI"
+- Extract DOI: https://doi.org/10.1016/j.jbusres.2023.113847
+- Fetch DOI metadata from CrossRef
+- Compare reference title with DOI paper title
+- If mismatch → Flag as FAKE REFERENCE
+- Show warning with detailed explanation
+
+
+Test Case 2: Valid Reference with Matching DOI (Real Example)
+------------------------------------------------------------
+[2] Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., ... & Polosukhin, I. (2017). Attention is all you need. In Advances in neural information processing systems (pp. 5998-6008). DOI:https://doi.org/10.48550/arXiv.1706.03762
+
+Expected Behavior:
+- Extract title: "Attention is all you need"
+- Extract DOI: https://doi.org/10.48550/arXiv.1706.03762
+- Fetch DOI metadata
+- Compare titles
+- If match → Show as VALID
+- Display both paper check and DOI check results
+
+
+Test Case 3: Reference with Non-existent DOI
+---------------------------------------------
+[3] Smith, J., & Jones, M. (2023). A fabricated paper about quantum computing. Nature, 500, 123-145. DOI:https://doi.org/10.1038/fake123456789
+
+Expected Behavior:
+- Extract DOI: https://doi.org/10.1038/fake123456789
+- Try to fetch DOI metadata
+- DOI not found in CrossRef
+- Flag as SUSPICIOUS (DOI does not exist)
+- Show warning
+
+
+Test Case 4: Valid Reference from test-references.txt
+------------------------------------------------------
+[4] Ghobakhloo, M. (2020). Industry 4.0, digitization, and opportunities for sustainability. Journal of Cleaner Production, 252, (Apr. 2020), 119869. DOI:https://doi.org/10.1016/j.jclepro.2019.119869
+
+Expected Behavior:
+- Extract title: "Industry 4.0, digitization, and opportunities for sustainability"
+- Extract DOI
+- Fetch DOI metadata
+- Compare titles
+- Should show high similarity
+- Display as VALID
+
+
+How to Test:
+-----------
+1. Upload this file to the reference extraction tool
+2. Click "Extract References"
+3. Verify all references are extracted correctly
+4. Click "Start Validation"
+5. Wait for dual validation to complete
+6. Check results:
+   - Test Case 1: Should show mismatch warning (if titles don't match)
+   - Test Case 2: Should show valid (if Attention paper DOI is correct)
+   - Test Case 3: Should show DOI not found
+   - Test Case 4: Should show valid with matching titles
+
+
+What to Look For:
+----------------
+1. **Fake Reference Warning:**
+   - Red warning box with "🚨 FAKE REFERENCE DETECTED"
+   - Explanation about title mismatch
+   - Recommendations for manual verification
+
+2. **Detailed Validation Section:**
+   - Paper Check: Shows if paper found in Semantic Scholar
+   - DOI Check: Shows DOI metadata and title comparison
+   - Title Similarity: Percentage match between titles
+
+3. **Title Similarity Score:**
+   - >70%: Valid (titles match)
+   - <70%: Suspicious (titles don't match)
+
+4. **Progressive Display:**
+   - Each reference validated one by one
+   - Results appear as validation completes
+   - Detailed breakdown for each check
+
+
+Common Fake Reference Patterns:
+-------------------------------
+1. **Title Mismatch:**
+   - Reference cites paper A
+   - DOI links to paper B
+   - Tool detects and flags this
+
+2. **Non-existent DOI:**
+   - Reference has a DOI
+   - DOI doesn't exist in CrossRef/DOI.org
+   - Tool flags as suspicious
+
+3. **Wrong Year/Authors:**
+   - Reference metadata doesn't match DOI metadata
+   - Tool shows discrepancy in detailed view
+
+4. **Real Paper, Wrong Details:**
+   - DOI is real
+   - But title, authors, or year are wrong
+   - Tool detects title mismatch

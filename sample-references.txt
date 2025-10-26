@@ -1,0 +1,52 @@
+Sample References - Mixed Citation Formats
+===========================================
+
+This file contains sample references in different citation formats (APA, MLA, IEEE, ACM, arXiv, and URL) for testing the Reference Extraction and Validation Tool.
+
+APA Format
+----------
+Bourgault, S., Wiley, P., Farber, A., & Jacobs, J. (2023). CoilCAM: Enabling Parametric Design for Clay 3D Printing Through an Action-Oriented Toolpath Programming System. Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems, 1–16.
+
+Ghobakhloo, M. (2020). Industry 4.0, digitization, and opportunities for sustainability. Journal of Cleaner Production, 252, 119869. DOI:https://doi.org/10.1016/j.jclepro.2019.119869
+
+Forman, J., Dogan, M. D., Forsythe, H., & Ishii, H. (2020). DefeXtiles: 3D Printing Quasi-Woven Fabric via Under-Extrusion. Proceedings of the 33rd Annual ACM Symposium on User Interface Software and Technology, 1222–1233.
+
+
+IEEE Format
+-----------
+[1] Gleadall, A. (2021). FullControl GCode Designer: Open-source software for unconstrained design in additive manufacturing. Additive Manufacturing, 46, 102109. DOI:https://doi.org/10.1016/j.addma.2021.102109.
+
+[2] Ryan, R. M. and Deci, E. L. (2000). Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being. American Psychologist, vol. 55, no. 1, pp. 68-78.
+
+
+arXiv Format
+------------
+Luccioni, A., Viviano, J., & Bengio, Y. (2023). On the geographical diversity of generative language models. arXiv preprint arXiv:2303.00752.
+
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention is all you need. arXiv preprint arXiv:1706.03762.
+
+
+URL References
+--------------
+[3] EPIC 3D Printing Fail on Tumblr: https://www.tumblr.com/epic3dprintingfail. Accessed: 2023-10-04
+
+[4] LIA - Filament Sculptures: https://www.liaworks.com/theprojects/filament-sculptures/. Accessed: 2023-10-04
+
+[5] Hackaday. (2023). Laser Triangulation Makes 3D Printer Pressure Advance Tuning Easier: https://hackaday.com/2023/laser-triangulation. Accessed: 2023-10-04
+
+
+How to Use This File
+--------------------
+1. Open index.html in your web browser
+2. Upload this sample-references.txt file using the "Choose .txt File" button
+3. Click "Extract References" to parse the references
+4. Review the extracted and parsed references
+5. Click "Start Validation" to automatically validate all references
+6. Review validation results and use manual verification links as needed
+
+Expected Results
+----------------
+- APA Format: Should detect and parse authors, year, title, venue, and DOI
+- IEEE Format: Should detect numbered references and parse all components
+- arXiv Format: Should detect arXiv references, extract arXiv ID and URL, perform dual validation
+- URL References: Should extract source, title, URL, and access date

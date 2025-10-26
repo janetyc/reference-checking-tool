@@ -1,0 +1,93 @@
+Test Cases for Hyphenated Line Breaks
+======================================
+
+This file demonstrates automatic fixing of broken words caused by line-break hyphens.
+These issues commonly occur when copying text from PDFs or formatted documents.
+
+Test Case 1: Tool- path (from reference #1)
+--------------------------------------------
+[1] Smith, J. (2023). Example of Tool- path Programming. Conference Proceedings.
+
+Expected after cleanup: "Toolpath Programming"
+
+
+Test Case 2: digitiza- tion (from reference #6)
+------------------------------------------------
+[2] Jones, M. (2020). Industry 4.0, digitiza- tion, and opportunities. Journal of Technology.
+
+Expected after cleanup: "digitization"
+
+
+Test Case 3: Manufactur- ing (from reference #7)
+--------------------------------------------------
+[3] Brown, A. (2021). Additive Manufactur- ing systems. Manufacturing Journal.
+
+Expected after cleanup: "Manufacturing"
+
+
+Test Case 4: Multiple broken words in one reference
+----------------------------------------------------
+[4] Garcia, R. (2022). Compu- tational methods for nano- technology applications in semi- conductor industry. Science Journal.
+
+Expected after cleanup: "Computational methods for nanotechnology applications in semiconductor industry"
+
+
+Test Case 5: Real example - Ghobakhloo reference
+-------------------------------------------------
+[5] Ghobakhloo, M. (2020). Industry 4.0, digitiza- tion, and opportunities for sustainability. Journal
+of Cleaner Production, 252, (Apr. 2020), 119869.
+
+Expected after cleanup: "digitization" (with proper continuation on next line)
+
+
+Test Case 6: Real example - Gleadall reference
+-----------------------------------------------
+[6] Gleadall, A. (2021). FullControl GCode Designer: Open-source software for unconstrained design
+in additive manufacturing. Additive Manufactur- ing, 46, (Oct. 2021), 102109.
+
+Expected after cleanup: "Manufacturing"
+
+
+Test Case 7: URL with hyphenation
+----------------------------------
+[7] Example Website: https://www.exam- ple.com/page. Accessed: 2023-10-04
+
+Expected after cleanup: "https://www.example.com/page"
+
+
+Test Case 8: Mixed: word breaks and URL breaks
+-----------------------------------------------
+[8] EPIC 3D Print- ing Fail on Tumblr: https://www.tum- blr.com/epic3dprintingfail. Accessed: 2023-10-04
+
+Expected after cleanup: "Printing" and "https://www.tumblr.com/epic3dprintingfail"
+
+
+Test Case 9: Legitimate hyphenated compound word
+-------------------------------------------------
+[9] Wilson, K. (2019). State-of-the-art techniques in machine-learning applications. AI Journal.
+
+Expected: Should preserve "State-of-the-art" and "machine-learning" (these are real hyphenated words, not line breaks)
+
+
+Test Case 10: Title with broken word
+-------------------------------------
+[10] Davis, L. (2023). Automa- tion in Manu- facturing: A Compre- hensive Review. Industry Journal.
+
+Expected after cleanup: "Automation in Manufacturing: A Comprehensive Review"
+
+
+How the Fix Works:
+------------------
+1. Detects pattern: lowercase letter + hyphen + whitespace/newline + lowercase letter
+2. Removes the hyphen and spaces/newlines
+3. Joins the word parts together
+4. Examples:
+   - "digitiza- tion" → "digitization"
+   - "Tool- path" → "Toolpath"
+   - "Manufactur- ing" → "Manufacturing"
+
+Note:
+-----
+- Legitimate hyphenated words (like "state-of-the-art") are preserved
+- Only line-break hyphens followed by spaces/newlines are removed
+- The fix runs automatically before reference extraction

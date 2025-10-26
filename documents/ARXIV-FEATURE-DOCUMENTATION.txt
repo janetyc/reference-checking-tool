@@ -1,0 +1,471 @@
+arXiv FEATURE DOCUMENTATION
+Complete Guide to arXiv Reference Support
+==========================================
+
+OVERVIEW
+========
+
+The Reference Validation Tool includes comprehensive support for arXiv preprint references, including:
+- Automatic arXiv format detection
+- arXiv ID and URL extraction
+- Dual validation (paper + arXiv API)
+- Fake reference detection via title comparison
+- arXiv abstract display
+
+
+ARXIV REFERENCE FORMATS SUPPORTED
+=================================
+
+Format 1: With "arXiv preprint" text
+-------------------------------------
+Pattern: arXiv preprint arXiv:XXXX.XXXXX
+
+Example:
+Luccioni, A., Viviano, J., & Bengio, Y. (2023). On the geographical diversity of generative language models. arXiv preprint arXiv:2303.00752.
+
+Format 2: With arXiv ID only
+-----------------------------
+Pattern: arXiv:XXXX.XXXXX
+
+Example:
+Radford, A., Kim, J. W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S., ... & Sutskever, I. (2021). Learning transferable visual models from natural language supervision. arXiv:2103.00020.
+
+Format 3: With arXiv URL
+-------------------------
+Pattern: https://arxiv.org/abs/XXXX.XXXXX or http://arxiv.org/abs/XXXX.XXXXX
+
+Example:
+Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J. D., Dhariwal, P., ... & Amodei, D. (2020). Language models are few-shot learners. https://arxiv.org/abs/2005.14165
+
+
+ARXIV ID FORMAT
+===============
+
+Standard Format: YYMM.NNNNN
+- YY: Year (2 digits) - e.g., 23 for 2023
+- MM: Month (2 digits) - e.g., 03 for March
+- NNNNN: Paper number (4-5 digits)
+
+Examples:
+- 2303.00752 (March 2023, paper #752)
+- 1706.03762 (June 2017, paper #3762)
+- 2005.14165 (May 2020, paper #14165)
+- 2203.02155 (March 2022, paper #2155)
+
+Note: Older arXiv papers may have different ID formats, but this tool focuses on the modern format (post-2007).
+
+
+DETECTION SYSTEM
+================
+
+Detection Patterns:
+-------------------
+The tool detects arXiv references using these patterns:
+
+1. Text pattern: "arXiv preprint arXiv:"
+   - Case insensitive
+   - Matches: "arXiv preprint arXiv:2303.00752"
+
+2. Text pattern: "arXiv:" followed by ID
+   - Matches: "arXiv:2303.00752"
+   - Must have correct ID format
+
+3. URL pattern: "arxiv.org/abs/"
+   - Case insensitive
+   - Matches: "https://arxiv.org/abs/2303.00752"
+
+Detection Priority:
+-------------------
+1. Check for arXiv patterns first (before other academic formats)
+2. If arXiv pattern found → classified as "arXiv"
+3. If no arXiv pattern → check for APA, IEEE, etc.
+
+This ensures arXiv references aren't misclassified as APA or other formats.
+
+
+EXTRACTION PROCESS
+==================
+
+Step 1: Detect Citation Style
+------------------------------
+- Scan reference for arXiv patterns
+- If found → set citationStyle = "arXiv"
+
+Step 2: Extract Authors
+------------------------
+- Same as APA format
+- Pattern: Authors before (Year)
+- Example: "Luccioni, A., Viviano, J., & Bengio, Y."
+- Handles "et al." and "..." patterns
+
+Step 3: Extract Year
+---------------------
+- Look for (YYYY) or (YYYYx) pattern
+- Example: (2023)
+
+Step 4: Extract Title
+----------------------
+- Text between (Year). and "arXiv"
+- Pattern: (YYYY). Title. arXiv
+- Example: "On the geographical diversity of generative language models"
+
+Step 5: Set Venue
+------------------
+- Always set to "arXiv"
+- Indicates preprint repository
+
+Step 6: Extract arXiv ID
+-------------------------
+Function: extractArxivID(refText)
+
+Try Pattern 1: arXiv:XXXX.XXXXX
+- Regex: /arXiv:\s*(\d{4}\.\d{4,5})/i
+- Example: "arXiv:2303.00752" → "2303.00752"
+
+Try Pattern 2: URL extraction
+- Regex: /arxiv\.org\/abs\/(\d{4}\.\d{4,5})/i
+- Example: "https://arxiv.org/abs/2303.00752" → "2303.00752"
+
+Return: arXiv ID or null
+
+Step 7: Extract/Construct arXiv URL
+------------------------------------
+Function: extractArxivURL(refText)
+
+Try Pattern 1: Direct URL match
+- Regex: /https?:\/\/arxiv\.org\/abs\/\d{4}\.\d{4,5}/i
+- Example: "https://arxiv.org/abs/2303.00752"
+
+Try Pattern 2: Construct from ID
+- If no URL found but arXiv ID exists
+- Construct: `https://arxiv.org/abs/${arxivID}`
+- Example: ID "2303.00752" → "https://arxiv.org/abs/2303.00752"
+
+Return: arXiv URL or null
+
+
+DISPLAY FORMAT
+==============
+
+Parsed Data Display:
+--------------------
+For arXiv references, shows:
+
+- Authors: [extracted author list]
+- Year: [extracted year]
+- Title: [extracted title]
+- Venue: arXiv
+- arXiv ID: [XXXX.XXXXX]
+- arXiv URL: [https://arxiv.org/abs/XXXX.XXXXX]
+
+All fields are editable input boxes.
+
+
+DUAL VALIDATION SYSTEM
+======================
+
+arXiv references use dual validation with two separate checks:
+
+Check 1: Paper Check (Semantic Scholar)
+----------------------------------------
+Purpose: Verify paper exists in academic database
+
+Process:
+1. Search Semantic Scholar by title
+2. Find closest match (>70% similarity)
+3. Compare year
+4. Return: Valid, Suspicious, or Unverified
+
+Check 2: arXiv Check (arXiv API)
+---------------------------------
+Purpose: Verify arXiv ID exists and compare metadata
+
+Process:
+1. Extract arXiv ID
+2. Query arXiv API: https://export.arxiv.org/api/query?id_list={arxivID}
+3. Parse XML response
+4. Extract arXiv paper title and abstract
+5. Compare reference title with arXiv paper title
+6. Calculate similarity (word-based)
+7. Return: Valid, Suspicious, or Unverified
+
+API Details:
+- Endpoint: https://export.arxiv.org/api/query
+- Parameter: id_list={arxivID}
+- Response: Atom XML format
+- Timeout: 10 seconds (direct), 15 seconds (proxy)
+
+CORS Handling:
+- Try direct fetch first
+- If CORS error, try proxy: https://corsproxy.io
+- If both fail, return Unverified with error message
+
+
+TITLE COMPARISON
+================
+
+Similarity Calculation:
+-----------------------
+Function: calculateTitleSimilarity(referenceTitle, arxivTitle)
+
+Algorithm:
+1. Convert both titles to lowercase
+2. Split into words (separated by spaces)
+3. Filter words >3 characters
+4. Find common words
+5. Calculate: (2 × common words) / (total words in both titles)
+
+Threshold: 70%
+- ≥70%: Titles match (Valid)
+- <70%: Titles don't match (Suspicious - possible fake reference)
+
+Example:
+- Reference: "Attention is all you need"
+- arXiv: "Attention Is All You Need"
+- Similarity: ~100% (perfect match)
+
+Example with mismatch:
+- Reference: "On the geographical diversity of generative models"
+- arXiv: "Large language models are few-shot learners"
+- Similarity: ~20% (mismatch - likely fake)
+
+
+FAKE REFERENCE DETECTION
+=========================
+
+How It Works:
+-------------
+1. Fetch actual arXiv paper metadata
+2. Compare reference title with arXiv paper title
+3. If similarity <70% → Flag as FAKE REFERENCE
+
+Warning Display:
+----------------
+When detected, shows:
+
+```
+🚨 FAKE REFERENCE DETECTED
+
+The title in this reference does not match the paper linked by the arXiv ID.
+This is a common pattern in fabricated references.
+
+⚠ MISMATCH: Reference title differs from arXiv paper.
+arXiv paper title: "[actual arXiv paper title]"
+Similarity: XX%
+
+Recommendation:
+• Verify this reference manually
+• Check if the correct arXiv ID is cited
+• Cross-reference with the original source
+```
+
+
+ARXIV ABSTRACT DISPLAY
+=======================
+
+For valid arXiv references, displays paper abstract:
+
+```
+arXiv Paper Abstract:
+[First 300 characters of abstract]...
+```
+
+Benefits:
+- Provides context about the paper
+- Helps user verify reference is correct
+- Useful for manual verification
+- Shows paper relevance
+
+
+VALIDATION RESULTS DISPLAY
+===========================
+
+Detailed Validation Section:
+-----------------------------
+
+Example - Valid Reference:
+```
+Detailed Validation:
+✓ Paper Check: Matched "On the geographical diversity..." (2023)
+✓ arXiv Check: arXiv URL verified. Matched title: "On the geographical diversity of generative language models"
+  Title Similarity: 95%
+
+arXiv Paper Abstract:
+Large language models have been shown to exhibit impressive capabilities...
+```
+
+Example - Fake Reference:
+```
+Detailed Validation:
+✓ Paper Check: Matched "Paper A Title" (2023)
+⚠ arXiv Check: ⚠ MISMATCH: Reference title differs from arXiv paper.
+arXiv paper title: "Completely Different Paper B Title"
+Similarity: 25%
+
+🚨 FAKE REFERENCE DETECTED
+The title in this reference does not match the paper linked by the arXiv ID...
+```
+
+
+VERIFICATION LINKS
+==================
+
+For arXiv references, provides:
+- 🔍 Semantic Scholar: Search by title
+- 🎓 Google Scholar: Search by title, authors, year
+- 🌐 Google Search: General search
+- Direct arXiv link: Click arXiv URL field
+
+
+EDITABLE FIELDS
+===============
+
+arXiv-Specific Fields:
+----------------------
+
+1. arXiv ID Field
+   - Format: XXXX.XXXXX (e.g., 2303.00752)
+   - Used in arXiv API query
+   - Can edit if extraction failed
+   - Must match arXiv ID format
+
+2. arXiv URL Field
+   - Format: https://arxiv.org/abs/XXXX.XXXXX
+   - Must match arXiv URL pattern
+   - Auto-constructed if ID present but URL missing
+   - Can edit if broken or incorrect
+
+Standard Fields (same as other references):
+--------------------------------------------
+- Authors: Editable
+- Year: Editable
+- Title: Editable (most important for validation)
+- Venue: Editable (but should be "arXiv")
+
+
+VALIDATION TIMING
+=================
+
+Delays:
+-------
+- 500ms between Paper Check and arXiv Check
+- 2000ms before next reference (dual validation)
+- 10 seconds timeout for direct arXiv API call
+- 15 seconds timeout for proxied call
+
+Total Time:
+-----------
+- Typical arXiv validation: 2-5 seconds
+- With CORS proxy: 5-10 seconds
+- Full batch (10 arXiv refs): 30-100 seconds
+
+
+ERROR HANDLING
+==============
+
+Common Errors:
+--------------
+
+1. CORS Blocking
+   - Error: "Failed to fetch" or "CORS policy blocked"
+   - Solution: Try CORS proxy, then manual verification
+   - Status: Unverified
+   - Message: "CORS policy blocked request. Please verify manually."
+
+2. arXiv API Timeout
+   - Error: AbortError after 10-15 seconds
+   - Solution: Retry or manual verification
+   - Status: Unverified
+   - Message: "arXiv API request timed out. Please try again or verify manually."
+
+3. arXiv ID Not Found
+   - Error: XML response has no <entry> tag
+   - Solution: Check if arXiv ID is correct
+   - Status: Suspicious
+   - Message: "arXiv ID does not exist or paper not found"
+
+4. Invalid arXiv ID Format
+   - Error: ID doesn't match XXXX.XXXXX pattern
+   - Solution: Edit arXiv ID field with correct format
+   - Status: Unverified
+   - Message: "Invalid arXiv ID format"
+
+
+TESTING ARXIV REFERENCES
+=========================
+
+Test File Available:
+--------------------
+- testing/test-arxiv-references.txt
+- Contains 5 real arXiv references
+- Covers different formats
+- Use for testing arXiv detection and validation
+
+Test Procedure:
+---------------
+1. Upload test file
+2. Click "Extract References"
+3. Verify all detected as "arXiv" citation style
+4. Check arXiv ID and URL extracted correctly
+5. Click "Start Validation"
+6. Wait for dual validation
+7. Check detailed validation results
+8. Verify title similarity scores
+9. Check for fake reference warnings
+
+
+KNOWN LIMITATIONS
+=================
+
+1. Older arXiv IDs
+   - Pre-2007 format not fully supported
+   - Example: math/0601001
+   - Solution: Manual verification
+
+2. CORS on Localhost
+   - Direct API calls often blocked on localhost
+   - Proxy may also fail
+   - Solution: Deploy to web server or manual verification
+
+3. API Rate Limits
+   - arXiv API has rate limits
+   - Large batches may be slow
+   - Solution: Built-in delays, patience
+
+4. Title Variations
+   - arXiv title may differ slightly from reference
+   - Capitalization, punctuation differences
+   - Solution: 70% threshold allows some variation
+
+5. Network Issues
+   - Timeouts, connection failures
+   - Solution: Retry or manual verification
+
+
+BEST PRACTICES
+==============
+
+1. Include arXiv ID
+   - Always include arXiv ID in reference when available
+   - Enables proper validation
+   - Format: arXiv:XXXX.XXXXX
+
+2. Use Full URL
+   - Include full arXiv URL when possible
+   - Makes reference easier to verify
+   - Format: https://arxiv.org/abs/XXXX.XXXXX
+
+3. Check Title Carefully
+   - Title is most important for validation
+   - Ensure title matches actual arXiv paper
+   - Edit if extraction incorrect
+
+4. Verify Suspicious Results
+   - Use manual verification links
+   - Check arXiv page directly
+   - Compare titles carefully
+
+5. Be Patient
+   - arXiv validation takes time (API calls)
+   - Wait for dual validation to complete
+   - Don't refresh during validation

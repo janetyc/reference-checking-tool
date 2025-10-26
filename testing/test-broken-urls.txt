@@ -1,0 +1,68 @@
+Test Cases for Broken URL Extraction
+=====================================
+
+This file contains URL references with various types of spacing issues that commonly occur from line breaks, copy-paste errors, or PDF extraction.
+
+Test Case 1: Space after period in domain
+------------------------------------------
+[1] Example Website: https://www.example. com/page. Accessed: 2023-10-04
+
+Expected: https://www.example.com/page
+
+
+Test Case 2: Space after hyphen (line break)
+---------------------------------------------
+[2] Tumblr Example: https://www.tum- blr.com/epic3dprintingfail. Accessed: 2023-10-04
+
+Expected: https://www.tumblr.com/epic3dprintingfail
+
+
+Test Case 3: Multiple spaces in URL
+------------------------------------
+[3] Complex URL: https://www. example. com/ path/ to/ page. Accessed: 2023-10-04
+
+Expected: https://www.example.com/path/to/page
+
+
+Test Case 4: Space in subdomain
+--------------------------------
+[4] Subdomain Test: https://sub. domain. example. com. Accessed: 2023-10-04
+
+Expected: https://subdomain.example.com
+
+
+Test Case 5: Real broken URL from your test file
+-------------------------------------------------
+[5] EPIC 3D Printing Fail on Tumblr: https://www.tum- blr.com/epic3dprintingfail. Accessed: 2023-10-04
+
+Expected: https://www.tumblr.com/epic3dprintingfail
+
+
+Test Case 6: Another real broken URL from your test file
+---------------------------------------------------------
+[6] LIA - Filament Sculptures: https://www.liaworks. com/theprojects/filament-sculptures/. Accessed: 2023-10-04
+
+Expected: https://www.liaworks.com/theprojects/filament-sculptures/
+
+
+Test Case 7: URL without spaces (should work normally)
+-------------------------------------------------------
+[7] Normal URL: https://www.google.com/search. Accessed: 2023-10-04
+
+Expected: https://www.google.com/search
+
+
+Test Case 8: URL with query parameters and spaces
+--------------------------------------------------
+[8] Query URL: https://example. com/search?q=test& page=1. Accessed: 2023-10-04
+
+Expected: https://example.com/search?q=test&page=1
+
+
+How to Test:
+------------
+1. Upload this file to the reference extraction tool
+2. Click "Extract References"
+3. Check that the extracted URLs match the "Expected" URLs
+4. Verify that all spaces have been removed correctly
+5. Click "Start Validation" to test URL accessibility
